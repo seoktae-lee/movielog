@@ -11,6 +11,7 @@ import '../core/network/tmdb_client.dart';
 import '../core/storage/email_preferences.dart';
 import '../core/storage/install_marker.dart';
 import '../core/storage/token_storage.dart';
+import '../data/services/app_info_service.dart';
 import '../data/services/auth_api_service.dart';
 import '../data/services/favorite_api_service.dart';
 import '../data/services/member_api_service.dart';
@@ -39,6 +40,7 @@ class MovieLogApp extends StatelessWidget {
     this.tokenStorage,
     this.emailPreferences,
     this.installMarker,
+    this.appInfoService,
   });
 
   final TmdbMovieService? movieService;
@@ -51,6 +53,7 @@ class MovieLogApp extends StatelessWidget {
   final TokenStorage? tokenStorage;
   final EmailPreferences? emailPreferences;
   final InstallMarker? installMarker;
+  final AppInfoService? appInfoService;
 
   @override
   Widget build(BuildContext context) {
@@ -69,6 +72,10 @@ class MovieLogApp extends StatelessWidget {
         Provider<TokenStorage>.value(value: storage),
         Provider<EmailPreferences>(
           create: (_) => emailPreferences ?? PrefsEmailPreferences(prefs()),
+        ),
+        // 10주차: 앱 버전 읽기 (앱 정보 화면)
+        Provider<AppInfoService>(
+          create: (_) => appInfoService ?? AppInfoService(),
         ),
         Provider<TmdbMovieService>(
           create: (_) => movieService ?? TmdbMovieService(createTmdbClient()),

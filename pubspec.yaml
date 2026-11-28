@@ -42,6 +42,7 @@ dependencies:
   flutter_dotenv: ^6.0.1
   flutter_secure_storage: ^11.2.0
   shared_preferences: ^2.5.6
+  package_info_plus: ^10.2.2
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -52,6 +53,8 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+  flutter_native_splash: ^2.4.6
 flutter:
 
   # The following line ensures that the Material Icons font is
@@ -71,3 +74,22 @@ flutter:
     - family: Manrope
       fonts:
         - asset: assets/fonts/Manrope-VariableFont_wght.ttf
+
+# 10주차: 원본 PNG 한 장으로 플랫폼별 앱 아이콘을 만든다. (dart run flutter_launcher_icons)
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/app_icon.png"
+  remove_alpha_ios: true
+  # Challenge B: Android 8.0+ 어댑티브 아이콘 (전경은 가운데 66% 안, 배경은 단색)
+  adaptive_icon_background: "#FAF9F5"
+  adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"
+
+# 10주차: 앱 시작 전 OS가 그리는 네이티브 Splash. (dart run flutter_native_splash:create)
+# 8주차 SplashScreen(/start, 세션 확인)은 이 화면 다음에 Flutter가 그린다.
+flutter_native_splash:
+  color: "#FAF9F5"
+  image: assets/icon/app_icon.png
+  android_12:
+    color: "#FAF9F5"
+    image: assets/icon/app_icon_foreground.png
