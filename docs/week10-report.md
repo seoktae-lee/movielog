@@ -7,7 +7,7 @@
 | 이름 / 닉네임 | 이석태 / 태이 |
 | 저장소 | https://github.com/seoktae-lee/movielog |
 | 브랜치 | `feature/week-10` (`feature/week-9`에서 분기) |
-| Pull Request | (PR_URL) |
+| Pull Request | https://github.com/seoktae-lee/movielog/pull/12 |
 | 검증 | `flutter analyze` 0 · 테스트 239개 통과 · release APK를 Android 17(API 37) 에뮬레이터에 설치해 Smoke Test 12단계 성공 |
 
 ## 구현한 것
@@ -84,7 +84,7 @@ flutter build apk --release
 ## Challenge Mission
 
 - **B. 어댑티브 아이콘**: 적용. 홈 화면 아이콘(w10-01)에서 원형 마스크 안에 로고가 잘리지 않는다.
-- **A. iOS 릴리스 빌드**: (아래 결과 참고)
+- **A. iOS 릴리스 빌드(계정 없이 가능한 범위)**: Xcode 27.2. `flutter build ios --release --no-codesign` → `✓ Built build/ios/iphoneos/Runner.app (20.3MB)`. 빌드된 앱 Info.plist: Bundle ID `com.makeus.movielog.app`, 표시명 `MovieLog`, 버전 `1.0.0`(빌드 1). 무서명이라 기기 설치는 불가. 시뮬레이터 실행 화면은 미검증(이번에는 Android Smoke Test에 집중).
 
 ## 학습 회고
 
