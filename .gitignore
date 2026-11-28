@@ -49,3 +49,8 @@ app.*.map.json
 
 # TMDB 환경변수 (개인 Token이 들어 있으므로 커밋하지 않는다)
 .env
+
+# 10주차 release 서명 파일 (서명 신원이므로 절대 커밋하지 않는다)
+android/key.properties
+*.jks
+*.keystore

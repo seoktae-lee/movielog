@@ -42,6 +42,13 @@ class MyPageScreen extends StatelessWidget {
       appBar: CommonAppBar(
         title: '마이페이지',
         actions: [
+          // 10주차: 앱 정보(버전·TMDB 출처) 진입점
+          IconButton(
+            key: const ValueKey('about-button'),
+            tooltip: '앱 정보',
+            icon: const Icon(Icons.info_outline),
+            onPressed: () => context.push('/my/about'),
+          ),
           TextButton.icon(
             onPressed: auth.storageCleanupInProgress
                 ? null

@@ -9,6 +9,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:movielog/app/movie_log_app.dart';
+import 'package:movielog/data/services/app_info_service.dart';
+import 'package:movielog/screens/about_screen.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:movielog/data/models/member_info.dart';
 import 'package:movielog/data/models/rating_dto.dart';
 import 'package:movielog/data/models/tmdb_movie_page.dart';
@@ -98,6 +101,14 @@ void main() {
         tokenStorage: storage,
         emailPreferences: FakeEmailPreferences(),
         installMarker: FakeInstallMarker(),
+        appInfoService: AppInfoService(
+          loader: () async => PackageInfo(
+            appName: 'MovieLog',
+            packageName: 'com.makeus.movielog.app',
+            version: '1.0.0',
+            buildNumber: '1',
+          ),
+        ),
       ),
     );
     await tester.pumpAndSettle();
@@ -1518,6 +1529,32 @@ void main() {
 
       expect(find.byType(RatingDialog), findsOneWidget);
       expect(checkbox, findsNothing);
+    });
+  });
+
+  group('10주차 앱 정보 화면', () {
+    testWidgets('마이페이지 ⓘ → /my/about: 버전·TMDB 출처가 보이고 뒤로 가면 마이페이지', (
+      tester,
+    ) async {
+      await pumpAppAt(tester, '/my');
+
+      await tester.tap(find.byKey(const ValueKey('about-button')));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(AboutScreen), findsOneWidget);
+      expect(currentLocation(tester), '/my/about');
+      expect(find.text('앱 정보'), findsOneWidget);
+      expect(find.text('MovieLog'), findsOneWidget);
+      expect(find.text('버전 1.0.0 (1)'), findsOneWidget);
+      expect(find.text(AboutScreen.tmdbNotice), findsOneWidget);
+      expect(find.bySemanticsLabel('TMDB 로고'), findsOneWidget);
+      // 자식 화면이라 NavigationBar가 없다.
+      expect(find.byType(NavigationBar), findsNothing);
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(currentLocation(tester), '/my');
+      expect(find.byType(MyPageScreen), findsOneWidget);
     });
   });
 }
